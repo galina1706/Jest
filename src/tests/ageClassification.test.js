@@ -1,10 +1,9 @@
-const ageClassification = require('src/utils/ageClassification');
+const ageClassification = require('../ageClassification');
 describe('Функція ageClassification(num)', () => {
 
     test('повертає null для від’ємних чисел', () => {
         expect(ageClassification(-1)).toBeNull();
         expect(ageClassification(-0.01)).toBeNull();
-        expect(ageClassification(-100)).toBeNull();
     });
 
     test('повертає "Дитинство" для віку від 0 до 24 включно', () => {

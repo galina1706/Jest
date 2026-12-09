@@ -1,41 +1,25 @@
-// 3. Тестування функції weekFn(cond): Напишіть тести для функції weekFn(cond), що повертає назву дня тижня за заданим числом.
-// Тест повинен переконатися, що функція коректно повертає назви для чисел від 1 до 7, та повертає null для невідповідних значень (наприклад, 9, 1.5, '2').
+const weekFn = require('../weekFn');
 
-function weekFn(cond) {
-    let str = ''
+describe('Функція weekFn(cond)', () => {
 
-    switch (cond) {
-        case 1:
-            str = 'Понеділок'
-            break
-        case 2:
-            str = 'Вівторок'
-            break
-        case 3:
-            str = 'Середа'
-            break
-        case 4:
-            str = 'Четвер'
-            break
-        case 5:
-            str = 'П\'ятниця'
-            break
-        case 6:
-            str = 'Субота'
-            break
-        case 7:
-            str = 'Неділя'
-            break
-        default:
-            str = null
-    }
+    test('повертає null для неіснуючих днів тижня та некоректних типів', () => {
+        expect(weekFn(0)).toBeNull();
+        expect(weekFn(-1)).toBeNull();
+        expect(weekFn(8)).toBeNull();
+        expect(weekFn(9)).toBeNull();
+        expect(weekFn(1.5)).toBeNull();
+        expect(weekFn('2')).toBeNull();
+        expect(weekFn(null)).toBeNull();
+        expect(weekFn()).toBeNull();
+    });
 
-    return str
-}
-
-console.log(weekFn(1))   // 'Понеділок'
-console.log(weekFn(3))   // 'Середа'
-console.log(weekFn(7))   // 'Неділя'
-console.log(weekFn(9))   // null
-console.log(weekFn(1.5)) // null
-console.log(weekFn('2')) // null
+    test('повертає коректну назву дня тижня для чисел від 1 до 7', () => {
+        expect(weekFn(1)).toBe('Понеділок');
+        expect(weekFn(2)).toBe('Вівторок');
+        expect(weekFn(3)).toBe('Середа');
+        expect(weekFn(4)).toBe('Четвер');
+        expect(weekFn(5)).toBe("П\'ятниця");
+        expect(weekFn(6)).toBe('Субота');
+        expect(weekFn(7)).toBe('Неділя');
+    });
+});
